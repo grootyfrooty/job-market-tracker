@@ -1,0 +1,23 @@
+name: Daily job pipeline
+
+on:
+  schedule:
+    - cron: "30 2 * * *"   # 8:00 AM India time
+  workflow_dispatch:        # adds a "Run workflow" button
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    env:
+      ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+      ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python extract_jobs.py
+      - run: python clean_jobs.py
+      - run: python load_jobs.py
