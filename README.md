@@ -63,3 +63,7 @@ To run it daily, add the same three values as repository secrets (`ADZUNA_APP_ID
 ## Data source
 
 Job data: [The Adzuna API](https://www.adzuna.co.uk). Used for personal research, with credit to Adzuna as required by their terms.
+
+
+**Live dashboard:** 
+https://job-market-tracker-k8mzzm772v53vkvpwrakpv.streamlit.app/
